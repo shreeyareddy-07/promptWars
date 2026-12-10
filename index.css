@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #090D16;
+    color: #F1F5F9;
+  }
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Custom sleek dark tactical scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090D16;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1F2937;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #374151;
+}
+
+/* Map animations */
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes dash-flow-reverse {
+  to {
+    stroke-dashoffset: 28;
+  }
+}
+
+@keyframes hazard-pulse {
+  0%, 100% {
+    fill-opacity: 0.22;
+    stroke-opacity: 0.85;
+  }
+  50% {
+    fill-opacity: 0.38;
+    stroke-opacity: 0.45;
+  }
+}
+
+@keyframes ping-slow {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  75%, 100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes radar-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-dash-flow {
+  animation: dash-flow 1.1s linear infinite;
+}
+
+.animate-dash-flow-slow {
+  animation: dash-flow 2s linear infinite;
+}
+
+.animate-hazard-pulse {
+  animation: hazard-pulse 2.4s ease-in-out infinite;
+}
+
+.animate-ping-slow {
+  animation: ping-slow 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-radar-spin {
+  animation: radar-spin 8s linear infinite;
+  transform-origin: center;
+}
+
+/* Subtle tactical grid pattern */
+.bg-tactical-grid {
+  background-image:
+    linear-gradient(to right, rgba(31, 41, 55, 0.32) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 41, 55, 0.32) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
